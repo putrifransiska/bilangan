@@ -2,6 +2,7 @@
 // written into the HTML, so the numbers a reader scrolls past do not wait for a script.
 
 import { lineChart, barChart } from './chart.js';
+import { drawSparks } from './sparks.js';
 import * as overview from '../data/overview.js';
 
 lineChart(document.getElementById('chart-pop'), {
@@ -40,4 +41,6 @@ lineChart(document.getElementById('chart-poverty'), {
 });
 
 // Tells the screenshot tool (and any reader of the console) that the charts are drawn.
+drawSparks({ overview });
+
 window.__shotReady = true;

@@ -5,6 +5,7 @@
 
 import { provinces } from '../data/provinces.js';
 import { num, signed } from './format.js';
+import { downloadCsv } from './table.js';
 
 // `floor` starts the bars above zero for an index that never approaches it: HDI runs 0.55 to 0.86,
 // so a zero-based bar would make 38 different places look identical.
@@ -115,6 +116,83 @@ function regionRollup(host) {
     </table></div>`;
 }
 
+/** The country as a grid of 38 equal tiles: one column per island group, west to east. Shading follows
+ * the chosen measure on a log scale for counts (Jakarta would flatten every other tile otherwise), and
+ * the pair being compared below carries the outline. A click makes a tile the first province, an
+ * Alt-click the second. */
+const islandOrder = ['Sumatra', 'Java', 'Kalimantan', 'Sulawesi', 'Bali and Nusa Tenggara', 'Maluku', 'Papua'];
+
+/** Long names shortened for a 90-pixel tile: the compass word becomes a letter, and the two names
+ * that are longer than their column lose the words a reader can infer. */
+const shortName = (name) =>
+  name
+    .replace('Bangka Belitung Islands', 'Bangka Belitung')
+    .replace('Bali and Nusa Tenggara', 'Bali & Nusa Tenggara')
+    .replace('Southeast ', 'SE. ')
+    .replace('Southwest ', 'SW. ')
+    .replace('North ', 'N. ')
+    .replace('South ', 'S. ')
+    .replace('East ', 'E. ')
+    .replace('West ', 'W. ')
+    .replace('Central ', 'C. ');
+
+function gridMap(host, key, a, b) {
+  const values = provinces.map((p) => p[key]).filter((v) => v !== null && v !== undefined);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const logarithmic = key === 'pop' || key === 'grdp' || key === 'dens' || key === 'area';
+  const share = (value) => {
+    if (value === null || value === undefined) return null;
+    if (value <= min) return 0;
+    const t = logarithmic
+      ? (Math.log(value) - Math.log(min)) / (Math.log(max) - Math.log(min) || 1)
+      : (value - min) / (max - min || 1);
+    return Math.max(0, Math.min(1, t));
+  };
+  const tile = (p) => {
+    const t = share(p[key]);
+    const shade = t === null ? '' : `background: color-mix(in srgb, var(--green) ${(10 + t * 78).toFixed(0)}%, var(--card))`;
+    const on = p.name === a.name || p.name === b.name;
+    const invert = t !== null && t > 0.42 ? ' is-dark' : '';
+    return `<button type="button" class="gm-tile${invert}" data-province="${slug(p.name)}" aria-pressed="${on}" style="${shade}" title="${p.name}: ${measures[key].label}, ${figure(key, p[key])}">` +
+      `<b>${shortName(p.name)}</b><span>${chartFigure(key, p[key])}</span></button>`;
+  };
+  const columns = islandOrder
+    .map((group) => {
+      const rows = provinces.filter((p) => p.group === group);
+      return `<div class="gm-col"><h4>${group.replace(' and ', ' & ')}</h4>${rows.map(tile).join('')}</div>`;
+    })
+    .join('');
+  const stops = [0, 0.25, 0.5, 0.75, 1].map((t) => `<i style="background: color-mix(in srgb, var(--green) ${(10 + t * 78).toFixed(0)}%, var(--card))"></i>`).join('');
+  host.innerHTML = `<div class="gridmap">${columns}</div>
+    <div class="gm-legend"><span>${chartFigure(key, min)}</span><span class="gm-scale">${stops}</span><span>${chartFigure(key, max)}</span><span>· ${measures[key].label}, ${measures[key].unit}</span></div>`;
+  document.getElementById('map-note').innerHTML = mapNote(key, a, b);
+  for (const button of host.querySelectorAll('.gm-tile')) {
+    button.addEventListener('click', (event) => {
+      const picked = slug(button.dataset.province);
+      const state = { ...readHash(), m: key };
+      if (event.altKey) {
+        if (picked !== state.a) state.b = picked;
+      } else if (picked !== state.b) {
+        state.a = picked;
+      }
+      paint(state);
+    });
+  }
+}
+
+/** The pair the map has outlined, in one sentence: the comparator's headline without its table. */
+function mapNote(key, a, b) {
+  const va = a[key];
+  const vb = b[key];
+  if (va === null || vb === null || va === undefined || vb === undefined) {
+    return `<b>${a.name}</b> against <b>${b.name}</b>: the source publishes no ${measures[key].label} for one of the two.`;
+  }
+  const index = ['hdi', 'pov', 'life', 'school', 'gini'].includes(key);
+  const gap = index ? `${signed(va - vb, key === 'pov' ? 1 : key === 'life' || key === 'school' ? 1 : 3)}` : `${num(va / vb, 1)}×`;
+  return `<b>${a.name}</b> against <b>${b.name}</b> — ${measures[key].label}: ${figure(key, va)} against ${figure(key, vb)}, ${index ? 'a gap of ' : 'a ratio of '}${gap.replace(/^-/, '−')}. Click a tile for the first province, Alt-click for the second.`;
+}
+
 /** Two provinces, measure by measure, with the gap spelled out. */
 function compare(a, b) {
   const keys = ['pop', 'dens', 'grdp', 'hdi', 'life', 'school', 'spend', 'pov', 'gini'];
@@ -195,9 +273,10 @@ function writeHash(state) {
 function paint(state, replayFromHash = false) {
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.measure === state.m));
   document.getElementById('chart-note').textContent = `${measures[state.m].label} · ${measures[state.m].unit}`;
-  rankBars(chartHost, state.m);
   const a = bySlug.get(state.a) ?? bySlug.get('jakarta');
   const b = bySlug.get(state.b) ?? bySlug.get('highland-papua');
+  rankBars(chartHost, state.m);
+  gridMap(document.getElementById('map'), state.m, a, b);
   selectA.value = slug(a.name);
   selectB.value = slug(b.name);
   compare(a, b);
@@ -225,6 +304,14 @@ window.addEventListener('resize', () => {
 
 regionRollup(document.getElementById('chart-region'));
 fullTable();
+
+document.getElementById('dl-provinces').addEventListener('click', () => {
+  const rows = [['Province', 'Island group', 'People (thousand)', 'Per km2', 'Area (km2)', 'GRDP per person (thousand Rp)', 'HDI 2026', 'Life expectancy 2026', 'Poverty $2.15 2022', 'Gini 2022']];
+  for (const p of [...provinces].sort((x, y) => y.pop - x.pop)) {
+    rows.push([p.name, p.group, p.pop, p.dens, p.area, p.grdp, p.hdi, p.life, p.pov ?? '', p.gini ?? '']);
+  }
+  downloadCsv('bilangan-38-provinces.csv', rows);
+});
 
 // The screenshot tool photographs a state once the page has drawn it.
 window.__shotReady = true;

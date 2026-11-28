@@ -262,7 +262,7 @@ export function shareBar(host, opts, replay = false) {
 
 /** A tiny line for a stat card, no axes: the shape of a decade, at a glance. */
 export function sparkline(host, opts) {
-  const { s, color = 'var(--green)', width = 120, height = 30 } = opts;
+  const { s, color = 'var(--green)', width = 120, height = 30, stretch = false } = opts;
   const values = s.v.filter((v) => v !== null && v !== undefined);
   const lo = Math.min(...values);
   const hi = Math.max(...values);
@@ -274,7 +274,7 @@ export function sparkline(host, opts) {
     points.push(`${points.length ? 'L' : 'M'}${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`);
   });
   if (host) {
-    host.innerHTML = `<svg class="chart spark" viewBox="0 0 ${width} ${height}" role="img" aria-label="trend">${`<path d="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"></path>`}</svg>`;
+    host.innerHTML = `<svg class="chart spark" viewBox="0 0 ${width} ${height}"${stretch ? ' preserveAspectRatio="none"' : ''} role="img" aria-label="trend">${`<path d="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"></path>`}</svg>`;
   }
   return host;
 }

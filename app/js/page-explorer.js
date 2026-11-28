@@ -3,7 +3,7 @@
 // linked, and so the screenshot tool can photograph a chosen state.
 
 import { lineChart, barChart, sparkline } from './chart.js';
-import { seriesTable } from './table.js';
+import { seriesTable, downloadCsv } from './table.js';
 import { num, signed, since, latest } from './format.js';
 import { indicators, groupTitles } from './topics.js';
 
@@ -28,13 +28,20 @@ for (const group of Object.keys(groupTitles)) {
 
 function readHash() {
   const params = new URLSearchParams(location.hash.replace(/^#/, ''));
-  return { id: params.get('i'), from: params.get('from'), chart: params.get('chart') };
+  return { id: params.get('i'), from: params.get('from'), chart: params.get('chart'), q: params.get('q') ?? '' };
 }
 
 function writeHash(id, from, chart) {
   const params = new URLSearchParams({ i: id, from, chart });
+  if (query) params.set('q', query);
   history.replaceState(null, '', `#${params.toString()}`);
 }
+
+// The register filter: free text over the series names and codes, plus one topic at a time. It lives
+// in the address bar as q (and is not part of the chart state), so a search can be linked.
+let query = '';
+let topic = 'all';
+let currentCsv = null;
 
 async function load(file) {
   if (!cache.has(file)) cache.set(file, await import(`../data/${file}.js`));
@@ -88,11 +95,16 @@ function paint(meta, series, startYear, chartType) {
   document.getElementById('series-source').innerHTML =
     `<b>Source:</b> World Bank WDI, ${meta.code} · ${windowed.from}–${windowed.from + windowed.v.length - 1} · retrieved 28 Nov 2026`;
 
+  const column = `${meta.label}${meta.suffix ? ` (${meta.suffix.trim()})` : ''}`;
   seriesTable(document.getElementById('table-explorer'), {
-    columns: [{ label: `${meta.label}${meta.suffix ? ` (${meta.suffix.trim()})` : ''}`, s: series, digits: meta.digits ?? 1 }],
+    columns: [{ label: column, s: series, digits: meta.digits ?? 1 }],
     caption: 'Every year the series covers, newest first, including years outside the chart window.',
     title: `${meta.label} by year`,
   });
+  currentCsv = {
+    name: `bilangan-${meta.file}-${meta.key}.csv`,
+    rows: [['Year', `${column} — ${meta.unit}`], ...series.v.map((v, i) => [series.from + i, v ?? '']).reverse()],
+  };
 }
 
 let current = { id: null, from: 0, chart: 'line' };
@@ -129,6 +141,7 @@ async function paintRegister() {
       row.className = 'reg-row';
       row.href = `#i=${meta.file}.${meta.key}&from=0&chart=line`;
       row.dataset.id = `${meta.file}.${meta.key}`;
+      row.dataset.group = meta.group;
       row.innerHTML = `<span class="reg-name">${meta.label}<small>${meta.code}</small></span>
         <span class="reg-figure">${figure(end.value, meta)}<span class="reg-year">${end.year}</span></span>
         <span class="reg-spark"></span>`;
@@ -140,16 +153,67 @@ async function paintRegister() {
       });
       block.append(row);
     }
+    block.dataset.group = group;
     host.append(block);
   }
+  buildChips();
+  applyFilter();
 }
+
+const search = document.getElementById('reg-search');
+const count = document.getElementById('reg-count');
+const chips = document.getElementById('reg-chips');
+
+function buildChips() {
+  const options = [{ key: 'all', title: 'All topics' }, ...Object.entries(groupTitles).map(([key, title]) => ({ key, title }))];
+  chips.innerHTML = options
+    .map((o) => `<button type="button" class="chip" data-topic="${o.key}" aria-pressed="${o.key === topic}">${o.title}</button>`)
+    .join('');
+  for (const chip of chips.querySelectorAll('.chip')) {
+    chip.addEventListener('click', () => {
+      topic = chip.dataset.topic;
+      for (const other of chips.querySelectorAll('.chip')) other.setAttribute('aria-pressed', String(other === chip));
+      applyFilter();
+    });
+  }
+}
+
+function applyFilter() {
+  const needle = search.value.trim().toLowerCase();
+  let shown = 0;
+  for (const block of document.querySelectorAll('.reg-block')) {
+    let held = 0;
+    for (const row of block.querySelectorAll('.reg-row')) {
+      const hit = (topic === 'all' || row.dataset.group === topic) && (!needle || row.textContent.toLowerCase().includes(needle));
+      row.hidden = !hit;
+      if (hit) held += 1;
+    }
+    block.hidden = held === 0;
+    shown += held;
+  }
+  count.textContent = `${shown} of ${indicators.length}`;
+  count.dataset.empty = String(shown === 0);
+}
+
+search.addEventListener('input', () => {
+  query = search.value.trim();
+  applyFilter();
+  writeHash(current.id, current.from, current.chart);
+});
+
+document.getElementById('dl-series').addEventListener('click', () => {
+  if (currentCsv) downloadCsv(currentCsv.name, currentCsv.rows);
+});
 
 pick.addEventListener('change', () => render(pick.value, Number(fromSelect.value), current.chart));
 fromSelect.addEventListener('change', () => render(current.id, Number(fromSelect.value), current.chart));
 for (const button of buttons) button.addEventListener('click', () => render(current.id, Number(fromSelect.value), button.dataset.chart));
 
 const initial = readHash();
+query = initial.q;
 await render(initial.id ?? 'economy.gdppc', Number(initial.from ?? 0), initial.chart === 'bar' ? 'bar' : 'line');
 await paintRegister();
+search.value = query;
+applyFilter();
 
 window.__shotReady = true;

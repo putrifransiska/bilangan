@@ -2,6 +2,7 @@
 
 import { lineChart } from './chart.js';
 import { seriesTable } from './table.js';
+import { drawSparks } from './sparks.js';
 import * as pop from '../data/population.js';
 
 lineChart(document.getElementById('chart-total'), {
@@ -79,5 +80,7 @@ seriesTable(document.getElementById('table-population'), {
   every: 5,
   title: 'Population indicators by year',
 });
+
+drawSparks({ population: pop });
 
 window.__shotReady = true;

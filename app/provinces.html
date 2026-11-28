@@ -47,6 +47,21 @@
     <p class="byline"><span>38 provinces</span><span>7 island groups</span><span>BPS, 2025–2026</span><span>retrieved 29 Nov 2026</span></p>
   </div>
 
+  <figure class="card mt16" id="map-card">
+    <h3>The country as a grid <span class="h2-note">— 38 provinces, seven island groups, west to east</span></h3>
+    <figcaption class="sub">One tile per province, shaded by the measure chosen here — the stronger the green, the higher the figure — using the same five measures as the ranking below. The columns run west to east, Sumatra and Java on the left, Papua on the right, so the shape of the country survives without a boundary file.</figcaption>
+    <div class="seg" role="group" aria-label="Measure" style="margin-bottom:14px">
+      <button type="button" data-measure="pop" aria-pressed="true">Population</button>
+      <button type="button" data-measure="dens" aria-pressed="false">Density</button>
+      <button type="button" data-measure="grdp" aria-pressed="false">GRDP per person</button>
+      <button type="button" data-measure="hdi" aria-pressed="false">HDI</button>
+      <button type="button" data-measure="pov" aria-pressed="false">Poverty</button>
+    </div>
+    <div id="map"></div>
+    <p class="sub" id="map-note" style="margin:10px 0 0;font-size:12.5px;color:var(--body)">—</p>
+    <p class="source-line"><b>Source:</b> BPS, through the province lists on Wikipedia (CC BY-SA), retrieved 29 Nov 2026. The shading follows the measure's own order, not its distance: population, density and product are shaded on a log scale so Jakarta does not wash out the other 37 tiles.</p>
+  </figure>
+
   <div class="stat-grid">
     <div class="stat">
       <div class="label">Provinces</div>
@@ -72,14 +87,7 @@
 
   <figure class="card mt16" id="rank-card">
     <h3>Rank the provinces by one measure</h3>
-    <figcaption class="sub">All 38 provinces, longest bar first. The five measures are the ones below; each is the newest figure the source publishes, and the year is printed under the chart.</figcaption>
-    <div class="seg" role="group" aria-label="Measure" style="margin-bottom:12px">
-      <button type="button" data-measure="pop" aria-pressed="true">Population</button>
-      <button type="button" data-measure="dens" aria-pressed="false">Density</button>
-      <button type="button" data-measure="grdp" aria-pressed="false">GRDP per person</button>
-      <button type="button" data-measure="hdi" aria-pressed="false">HDI</button>
-      <button type="button" data-measure="pov" aria-pressed="false">Poverty</button>
-    </div>
+    <figcaption class="sub">All 38 provinces, longest bar first. The same five measures as the grid above; each is the newest figure the source publishes, and the year is printed under the chart.</figcaption>
     <div class="chart-slot" id="chart"></div>
     <p class="sub" id="chart-note" style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">—</p>
     <p class="source-line"><b>Source:</b> BPS, through the province lists on Wikipedia (CC BY-SA), retrieved 29 Nov 2026. Population and density mid 2025; GRDP per person 2025, current prices; HDI and its components 2026; poverty the World Bank's $2.15-a-day line for 2022.</p>
@@ -119,7 +127,7 @@
   </section>
 
   <section class="section">
-    <h2>Every province <span class="h2-note">38 rows, most populous first</span></h2>
+    <h2>Every province <span class="h2-note">38 rows, most populous first</span> <button type="button" class="dl" id="dl-provinces">CSV</button></h2>
     <div id="province-table"></div>
     <p class="source-line"><b>Source:</b> BPS population, area, density, GRDP per person, HDI, life expectancy and schooling; World Bank poverty and Gini. Years differ by column and are printed in the caption. A dash means the source publishes no figure.</p>
   </section>

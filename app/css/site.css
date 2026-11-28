@@ -380,3 +380,60 @@ select { width: 100%; max-width: 100%; }
   cursor: pointer;
 }
 .theme-switch:hover { color: var(--green); border-color: var(--green); }
+
+/* The shape of the series behind a stat card */
+.stat { position: relative; }
+.spark-host { margin: 6px 0 2px; }
+.spark-host svg { display: block; width: 100%; height: 26px; }
+
+/* Find a series: search, topic chips and a running count over the register */
+.reg-controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; margin: 4px 0 16px; }
+.reg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 600 11px/1 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--body); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 11px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #101512; }
+.reg-count { margin-left: auto; font: 600 11px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.reg-row[hidden], .reg-block[hidden] { display: none; }
+input[type="search"], input[type="number"] {
+  font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+  border-radius: 2px; padding: 8px 10px; width: 100%;
+}
+
+/* The provinces as a grid map: one tile per province, one column per island group, west to east.
+   Equal tiles rather than coastlines: no boundary data is shipped, and the tiles still put the
+   country's shape in the reader's head (38 blocks, seven groups). */
+.gridmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.gm-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gm-col h4 { margin: 0 0 3px; font: 600 9.5px/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); min-height: 2.4em; }
+.gm-tile {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 4px 6px; border: 1px solid var(--rule); border-radius: 2px;
+  color: var(--ink); text-align: left; cursor: pointer; overflow: hidden;
+  font: 600 10px/1.15 var(--sans);
+}
+.gm-tile b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-tile span { align-self: flex-end; font: 400 9.5px/1 var(--sans); color: var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gm-tile.is-dark b, .gm-tile.is-dark span { color: var(--on-green); }
+.gm-tile[aria-pressed="true"] { outline: 2px solid var(--rust); outline-offset: -2px; }
+.gm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font: 400 11.5px/1 var(--sans); color: var(--muted); }
+.gm-scale { display: flex; }
+.gm-scale i { display: block; width: 26px; height: 8px; }
+@media (max-width: 760px) {
+  .seg { flex-wrap: wrap; justify-content: flex-start; }
+  .gridmap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .gm-tile span { display: none; }
+  .gm-tile b { font-size: 9px; }
+  .gm-col h4 { min-height: 0; font-size: 8.5px; }
+}
+
+/* A CSV of whatever a table shows */
+.dl {
+  font: 600 11px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--body);
+  background: transparent; border: 1px solid var(--rule); border-radius: 2px; padding: 7px 10px;
+  cursor: pointer; vertical-align: middle;
+}
+.dl:hover { border-color: var(--green); color: var(--ink); }
+h2 .dl, h3 .dl { float: right; }
+
+@media (max-width: 640px) {
+  h2 .dl, h3 .dl { float: none; display: block; margin-top: 8px; }
+}

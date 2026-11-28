@@ -2,6 +2,7 @@
 
 import { lineChart } from './chart.js';
 import { seriesTable } from './table.js';
+import { drawSparks } from './sparks.js';
 import * as work from '../data/work.js';
 
 lineChart(document.getElementById('chart-sectors'), {
@@ -72,5 +73,7 @@ seriesTable(document.getElementById('table-work'), {
   every: 5,
   title: 'Labour indicators by year',
 });
+
+drawSparks({ work });
 
 window.__shotReady = true;

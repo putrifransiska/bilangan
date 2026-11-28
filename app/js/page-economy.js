@@ -3,6 +3,7 @@
 import { lineChart, barChart } from './chart.js';
 import { seriesTable } from './table.js';
 import { since } from './format.js';
+import { drawSparks } from './sparks.js';
 import * as eco from '../data/economy.js';
 
 lineChart(document.getElementById('chart-gdp'), {
@@ -90,5 +91,7 @@ seriesTable(document.getElementById('table-economy'), {
   every: 5,
   title: 'Economic indicators by year',
 });
+
+drawSparks({ economy: eco });
 
 window.__shotReady = true;

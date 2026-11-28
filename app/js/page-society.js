@@ -3,6 +3,7 @@
 import { lineChart } from './chart.js';
 import { seriesTable } from './table.js';
 import { since } from './format.js';
+import { drawSparks } from './sparks.js';
 import * as soc from '../data/society.js';
 
 lineChart(document.getElementById('chart-life'), {
@@ -94,5 +95,7 @@ seriesTable(document.getElementById('table-society'), {
   every: 5,
   title: 'Social and environmental indicators by year',
 });
+
+drawSparks({ society: soc });
 
 window.__shotReady = true;

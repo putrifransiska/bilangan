@@ -4,37 +4,37 @@
     "path": "index.html",
     "viewport": {
       "width": 1280,
-      "height": 860
+      "height": 900
     },
     "colorScheme": "dark"
   },
   {
     "file": "2-provinces.jpg",
-    "path": "provinces.html#m=grdp",
+    "path": "provinces.html#m=grdp&a=jakarta&b=highland-papua",
     "viewport": {
       "width": 1280,
-      "height": 1000
+      "height": 1060
     },
-    "colorScheme": "dark",
-    "scroll": "#rank-card"
+    "colorScheme": "dark"
   },
   {
-    "file": "3-provinces-a-b.jpg",
-    "path": "provinces.html#a=jakarta&b=highland-papua",
+    "file": "3-explorer.jpg",
+    "path": "explorer.html#i=economy.inflation&from=1990&chart=line&q=rate",
     "viewport": {
       "width": 1280,
       "height": 900
     },
     "colorScheme": "dark",
-    "scroll": "#compare-table"
+    "scroll": "#register"
   },
   {
     "file": "4-phone.jpg",
-    "path": "provinces.html",
+    "path": "provinces.html#m=grdp",
     "viewport": {
       "width": 390,
       "height": 844
     },
-    "colorScheme": "dark"
+    "colorScheme": "dark",
+    "scroll": "#map-card"
   }
 ]

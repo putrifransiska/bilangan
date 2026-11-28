@@ -47,3 +47,20 @@ export function rankTable(host, { rows, caption = '', digits = 1, suffix = '', t
   host.setAttribute('aria-label', title);
   return host;
 }
+
+/** A CSV of rows a table already holds, so a reader can take the numbers away. */
+export function downloadCsv(name, rows) {
+  const cell = (v) => {
+    const text = v === null || v === undefined ? '' : String(v);
+    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  const body = rows.map((row) => row.map(cell).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([`\ufeff${body}`], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

@@ -1,6 +1,6 @@
 [
-  { "file": "1-overview.jpg", "path": "index.html", "viewport": { "width": 1280, "height": 860 } },
-  { "file": "2-economy.jpg", "path": "economy.html", "viewport": { "width": 1280, "height": 900 } },
-  { "file": "3-explorer.jpg", "path": "explorer.html#i=society.internet&from=1990&chart=bar", "viewport": { "width": 1280, "height": 1150 } },
-  { "file": "4-phone.jpg", "path": "population.html", "viewport": { "width": 390, "height": 844 } }
+  { "file": "1-overview.jpg", "path": "index.html", "viewport": { "width": 1280, "height": 860 }, "colorScheme": "dark" },
+  { "file": "2-economy.jpg", "path": "economy.html", "viewport": { "width": 1280, "height": 900 }, "colorScheme": "dark" },
+  { "file": "3-explorer.jpg", "path": "explorer.html#i=society.internet&from=1990&chart=bar", "viewport": { "width": 1280, "height": 1150 }, "colorScheme": "dark" },
+  { "file": "4-phone.jpg", "path": "population.html", "viewport": { "width": 390, "height": 844 }, "colorScheme": "dark" }
 ]

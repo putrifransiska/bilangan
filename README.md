@@ -55,6 +55,10 @@ Each page imports only the data module it draws, so the front page loads eight s
 element they sit in, so labels stay 11 px on a wide screen and on a phone, and every choice in the
 explorer is kept in the address bar (`#i=work.youth&from=1990&chart=bar`) so a view can be linked.
 
+The almanac has two editions: warm paper by day, warm charcoal by night. The switch in the nav strip
+remembers the choice, and a first visit follows the reader's own screen setting. Only the colour
+tokens change; the layout, the charts and the type are the same in both.
+
 ## Licence
 
 MIT — see `LICENSE`. The data are the World Bank's, under CC BY 4.0.

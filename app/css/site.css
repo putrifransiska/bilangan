@@ -307,3 +307,8 @@ select { width: 100%; max-width: 100%; }
   .grid-2, .grid-2.wide-left { gap: 12px; }
   .controls { gap: 10px 12px; }
 }
+
+@media (min-width: 641px) {
+  .stat .stat-foot > span { white-space: nowrap; }
+  .stat .stat-foot { gap: 6px; }
+}

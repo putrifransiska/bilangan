@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources — Bilangan</title>
+<meta name="description" content="Every indicator on Bilangan: its World Bank code, the years it covers, how figures are rounded, and what the site does not measure.">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/page-sources.js"></script>
+</head>
+<body data-page="sources">
+<div class="top-rule"></div>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Bilangan</span>
+      <span class="brand-sub">Indonesia in numbers · 2025 edition</span>
+    </a>
+    <div class="masthead-meta">
+      <b>43 series</b> · 8 chapters<br>
+      World Bank WDI, retrieved 28 Nov 2026
+    </div>
+  </div>
+  <div class="nav-strip">
+    <div class="wrap">
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="overview">Overview</a></li>
+        <li><a href="population.html" data-nav="population">Population</a></li>
+        <li><a href="economy.html" data-nav="economy">Economy</a></li>
+        <li><a href="work.html" data-nav="work">Work</a></li>
+        <li><a href="society.html" data-nav="society">Society</a></li>
+        <li><a href="compare.html" data-nav="compare">Compare</a></li>
+        <li><a href="explorer.html" data-nav="explorer">Explore</a></li>
+        <li><a href="sources.html" data-nav="sources">Sources</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chapter">
+    <p class="kicker">Chapter 08 of 08 · Sources</p>
+    <h1>Where every figure comes from</h1>
+    <p class="standfirst">One source, named on every chart: the World Bank's World Development Indicators, read on 28 November 2026. The table below gives each indicator's bank code, its unit and the years this site has values for, so any figure can be checked at the bank's own site.</p>
+    <p class="byline"><span>43 indicators</span><span>World Bank WDI API</span><span>retrieved 28 November 2026</span></p>
+  </div>
+
+  <section class="section">
+    <h2>Method</h2>
+    <div class="reading">
+      <p>Each series is the bank's own annual value for Indonesia, downloaded from the World Development Indicators API as a JSON row per year, then rounded for display: one decimal by default, two where the series is small (fertility, prices per person, emissions), none for dollars per person and for deaths per 100,000 births. Rounding happens at the last step, so a chart's end label and the table under it can differ from a figure quoted in a sentence by at most one unit in the last place.</p>
+      <p>Where the bank publishes no value for a year, the site prints a dash and the line breaks rather than joining across the gap. That is why the poverty line starts in 1984 and has holes: household surveys are not annual. The same applies to maternal mortality, physician density and education spending, whose most recent years are 2023.</p>
+      <p>Charts are drawn as SVG by this site's own code, with no chart library. Income per person across countries uses a logarithmic axis so that equal distances mean equal ratios; the axis is labelled with 1, 2 and 5 within each decade, and every other chart uses a linear axis with a zero line where a fall below zero is possible. Percentages are shares of the group named in the caption — the population, the labour force, GDP, land area — never of the whole country unless the caption says so. “Points” means percentage points of a share.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Every indicator</h2>
+    <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Coverage below is what this snapshot holds, not the bank's full back-run: a series can start earlier at the source.</p>
+    <div id="table-definitions"></div>
+  </section>
+
+  <section class="section">
+    <h2>Terms of use and attribution</h2>
+    <div class="reading">
+      <p>The figures are the World Bank's, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0); this site reproduces them unmodified apart from rounding, names the source on every chart and page, and claims no ownership of them. The charts, the prose, the page layout and the JavaScript that builds them are this site's own work.</p>
+      <p>Retrieved through the public API at <code>api.worldbank.org/v2/country/IDN/indicator/&lt;code&gt;</code> on 28 November 2026. Six neighbours are read the same way for the compare page: Malaysia, Thailand, Viet Nam, the Philippines and Singapore, each on the same four indicators.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What this site does not measure</h2>
+    <div class="note">
+      <b>The gaps are part of the picture.</b> There is no inequality measure (Gini), no informality rate, no underemployment, no provincial or island-level breakdown, no household consumption, no rupiah price series, no real wage and no human development index here. The bank publishes several of them; this snapshot has 43 series and stops at the national annual level. Two figures carry a caveat on their own pages: forest cover rises between 2000 and 2010 because the FAO source was revised, not because forest returned, and maternal mortality in 2021 (226 deaths per 100,000 births) is a modelled pandemic-year estimate that later revisions may change.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How the site is built</h2>
+    <div class="reading">
+      <p>Static files only: eight HTML pages, one stylesheet, and small ES modules. Each chapter imports just the data module it needs, so the front page loads eight series rather than forty-three, and the explorer pulls the rest only when a reader asks for them. There is no build step, no framework, no webfont and no network request at run time: open <code>index.html</code> from disk and every chart draws.</p>
+      <p>Series live in <code>app/data/</code> as one line per indicator — <code>{ from, v: [...] }</code> — which is the smallest shape that keeps years unambiguous: year = <code>from</code> + index. The chart, table and number code is shared from <code>app/js/</code>; the prose and the layout are in the HTML and CSS.</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="explorer.html"><span>Previous chapter</span>&larr; Explore</a>
+    <a class="next" href="index.html"><span>Back to</span>Overview &rarr;</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><b>Bilangan</b> — an almanac of Indonesian statistics, built as static pages that open offline. Figures: World Bank World Development Indicators, retrieved 28 November 2026, used under CC BY 4.0.</div>
+    <div><a href="explorer.html">Explore the series</a> · <a href="index.html">Overview</a></div>
+  </div>
+</footer>
+</body>
+</html>

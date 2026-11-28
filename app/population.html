@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population — Bilangan</title>
+<meta name="description" content="Indonesia's population, growth, urbanisation, age structure, fertility and vital rates, 1960 to 2025, from the World Bank's World Development Indicators.">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/page-population.js"></script>
+</head>
+<body data-page="population">
+<div class="top-rule"></div>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Bilangan</span>
+      <span class="brand-sub">Indonesia in numbers · 2025 edition</span>
+    </a>
+    <div class="masthead-meta">
+      <b>43 series</b> · 8 chapters<br>
+      World Bank WDI, retrieved 28 Nov 2026
+    </div>
+  </div>
+  <div class="nav-strip">
+    <div class="wrap">
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="overview">Overview</a></li>
+        <li><a href="population.html" data-nav="population">Population</a></li>
+        <li><a href="economy.html" data-nav="economy">Economy</a></li>
+        <li><a href="work.html" data-nav="work">Work</a></li>
+        <li><a href="society.html" data-nav="society">Society</a></li>
+        <li><a href="compare.html" data-nav="compare">Compare</a></li>
+        <li><a href="explorer.html" data-nav="explorer">Explore</a></li>
+        <li><a href="sources.html" data-nav="sources">Sources</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chapter">
+    <p class="kicker">Chapter 02 of 08 · Population</p>
+    <h1>A slower-growing population</h1>
+    <p class="standfirst">The country grew from 88.3 million people in 1960 to 285.7 million in 2025, but the yearly gain has fallen from 2.9% to 0.8%. A fertility rate of 2.12 children per woman, just above replacement, and 59% of people living in towns are reshaping the age structure behind it.</p>
+    <p class="byline"><span>10 series</span><span>World Bank WDI, population estimates</span><span>1960–2025</span></p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="label">Population</div>
+      <div class="value">285.7<small> million</small></div>
+      <div class="stat-foot"><span><b>2025</b></span><span class="delta up">+197.4m since 1960</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Yearly growth</div>
+      <div class="value">0.8<small>%</small></div>
+      <div class="stat-foot"><span><b>2025</b></span><span class="delta down">&minus;2.1 pts from 1964</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Fertility rate</div>
+      <div class="value">2.12</div>
+      <div class="stat-foot"><span><b>2024</b>, per woman</span><span class="delta down">5.50 in 1960</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Urban population</div>
+      <div class="value">59.4<small>%</small></div>
+      <div class="stat-foot"><span><b>2025</b>, 169.7m</span><span class="delta up">14.6% in 1960</span></div>
+    </div>
+  </div>
+
+  <figure class="card mt16">
+    <h3>285.7 million residents</h3>
+    <figcaption class="sub">Population at mid-year, in millions. The line has not bent: every decade added more people than the one before it, but each addition is a smaller share of a larger total.</figcaption>
+    <div class="chart-slot" id="chart-total"></div>
+    <p class="source-line"><b>Source:</b> World Bank WDI, SP.POP.TOTL · 1960–2025 · retrieved 28 Nov 2026</p>
+  </figure>
+
+  <div class="grid-2 mt16">
+    <figure class="card">
+      <h3>The growth rate halves</h3>
+      <figcaption class="sub">Annual change in population, per cent. Growth peaked at 2.9% in 1964 and has fallen in almost every year since; at 0.8% a year the population doubles in about 87 years.</figcaption>
+      <div class="chart-slot" id="chart-growth"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SP.POP.GROW · 1961–2025</p>
+    </figure>
+    <figure class="card">
+      <h3>Fewer children per woman</h3>
+      <figcaption class="sub">Births per woman over her lifetime. The fall from 5.50 to 2.12 puts the country just above the 2.1 that keeps a population level without migration.</figcaption>
+      <div class="chart-slot" id="chart-fertility"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SP.DYN.TFRT.IN · 1960–2024</p>
+    </figure>
+  </div>
+
+  <div class="grid-2 mt16">
+    <figure class="card">
+      <h3>More than half in towns</h3>
+      <figcaption class="sub">Share of people living in urban areas. In 1960 that was 12.9 million people; in 2025 it is 169.7 million, so four in five people added since 1960 live in a town.</figcaption>
+      <div class="chart-slot" id="chart-urban"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SP.URB.TOTL.IN.ZS · 1960–2025</p>
+    </figure>
+    <figure class="card">
+      <h3>The age structure turns</h3>
+      <figcaption class="sub">Population by broad age group, per cent of total. The working-age share rose from 57.8% to 68.2% while the share of children fell by 15.6 points.</figcaption>
+      <div class="chart-slot" id="chart-age"></div>
+      <div class="series-legend">
+        <span><i style="background:var(--rust)"></i>Aged 0–14</span>
+        <span><i style="background:var(--green)"></i>Aged 15–64</span>
+        <span><i style="background:#b8863b"></i>Aged 65+</span>
+      </div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SP.POP.0014.TO.ZS, SP.POP.1564.TO.ZS, SP.POP.65UP.TO.ZS · 1960–2025</p>
+    </figure>
+  </div>
+
+  <section class="section">
+    <h2>Age structure, in four numbers</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="label">Aged 0–14</div>
+        <div class="value">24.2<small>%</small></div>
+        <div class="stat-foot"><span><b>2025</b></span><span class="delta down">&minus;15.6 pts since 1960</span></div>
+      </div>
+      <div class="stat">
+        <div class="label">Aged 15–64</div>
+        <div class="value">68.2<small>%</small></div>
+        <div class="stat-foot"><span><b>2025</b></span><span class="delta up">+10.4 pts since 1960</span></div>
+      </div>
+      <div class="stat">
+        <div class="label">Aged 65 and over</div>
+        <div class="value">7.5<small>%</small></div>
+        <div class="stat-foot"><span><b>2025</b></span><span class="delta up">+5.1 pts since 1960</span></div>
+      </div>
+      <div class="stat">
+        <div class="label">Dependents per 100 workers</div>
+        <div class="value">46.5</div>
+        <div class="stat-foot"><span>children and over-65s</span><span class="delta down">was 73.0 in 1960</span></div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="card mt16">
+    <h3>Births still outnumber deaths</h3>
+    <figcaption class="sub">Live births and deaths a year per 1,000 people. The gap has narrowed from 26.6 births more than deaths in 1960 to 8.2 in 2024, which is why the population still grows even as the growth rate falls.</figcaption>
+    <div class="chart-slot" id="chart-vital"></div>
+    <div class="series-legend">
+      <span><i style="background:var(--green)"></i>Births per 1,000</span>
+      <span><i style="background:var(--rust)"></i>Deaths per 1,000</span>
+    </div>
+    <p class="source-line"><b>Source:</b> World Bank WDI, SP.DYN.CBRT.IN and SP.DYN.CDRT.IN · 1960–2024</p>
+  </figure>
+
+  <section class="section">
+    <h2>What the numbers show</h2>
+    <div class="reading">
+      <p>The population has grown in every year the bank records, but the engine behind that growth has changed. In 1960 a woman had 5.50 children on average and 44.4 people were born for every 1,000 residents; in 2024 the figures are 2.12 children and 15.8 births. The death rate fell faster and earlier, from 17.8 per 1,000 in 1960 to 7.6, so the gap between births and deaths still adds people, just far fewer each year.</p>
+      <p>Life expectancy at birth rose from 46.8 years in 1960 to 71.3 in 2024, a gain of 24.5 years in a lifetime that also includes a fall to 67.5 in 2021, when the pandemic killed more people than in any year since 2004. The share of children aged 0–14 fell by 15.6 points over the same years while the working-age share rose 10.4 points, the change that economists call the demographic dividend: 73 dependents per 100 workers in 1960 against 46.5 in 2025.</p>
+    </div>
+  </section>
+
+  <details class="mt16">
+    <summary>Every fifth year since 1960, in numbers</summary>
+    <div id="table-population"></div>
+    <p class="source-line"><b>Source:</b> World Bank WDI; population in millions, rates in per cent, fertility in births per woman, life expectancy in years. Retrieved 28 Nov 2026.</p>
+  </details>
+
+  <nav class="pager">
+    <a href="index.html"><span>Previous</span>&larr; Overview</a>
+    <a class="next" href="economy.html"><span>Next chapter</span>Economy &rarr;</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><b>Bilangan</b> — an almanac of Indonesian statistics, built as static pages that open offline. Figures: World Bank World Development Indicators, retrieved 28 November 2026. Definitions for every series are on the sources page.</div>
+    <div><a href="sources.html">Definitions and sources</a> · <a href="explorer.html">Explore the series</a></div>
+  </div>
+</footer>
+</body>
+</html>

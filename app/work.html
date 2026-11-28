@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Bilangan</title>
+<meta name="description" content="Indonesia's labour force participation, unemployment by age and sex, and the shift from farm work to services, 1990 to 2025, from the World Bank.">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/page-work.js"></script>
+</head>
+<body data-page="work">
+<div class="top-rule"></div>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Bilangan</span>
+      <span class="brand-sub">Indonesia in numbers · 2025 edition</span>
+    </a>
+    <div class="masthead-meta">
+      <b>43 series</b> · 8 chapters<br>
+      World Bank WDI, retrieved 28 Nov 2026
+    </div>
+  </div>
+  <div class="nav-strip">
+    <div class="wrap">
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="overview">Overview</a></li>
+        <li><a href="population.html" data-nav="population">Population</a></li>
+        <li><a href="economy.html" data-nav="economy">Economy</a></li>
+        <li><a href="work.html" data-nav="work">Work</a></li>
+        <li><a href="society.html" data-nav="society">Society</a></li>
+        <li><a href="compare.html" data-nav="compare">Compare</a></li>
+        <li><a href="explorer.html" data-nav="explorer">Explore</a></li>
+        <li><a href="sources.html" data-nav="sources">Sources</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chapter">
+    <p class="kicker">Chapter 04 of 08 · Work</p>
+    <h1>Where the jobs went</h1>
+    <p class="standfirst">Agriculture employed 47.7% of all workers in 1991 and employs 27.3% today; services went from 38.0% to 50.2%. Unemployment, never high by regional standards, peaked at 8.1% in 2007 and stands at 3.2% — but youth unemployment is still 13.0%.</p>
+    <p class="byline"><span>7 series</span><span>World Bank WDI, ILO modelling</span><span>1990–2025</span></p>
+  </div>
+
+  <div class="stat-grid five">
+    <div class="stat">
+      <div class="label">Unemployment</div>
+      <div class="value">3.2<small>%</small></div>
+      <div class="stat-foot"><span><b>2025</b></span><span class="delta down">peak 8.1% in 2007</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Youth unemployment</div>
+      <div class="value">13.0<small>%</small></div>
+      <div class="stat-foot"><span>aged 15–24, <b>2025</b></span><span class="delta down">peak 26.3% in 2005</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Participation</div>
+      <div class="value">68.0<small>%</small></div>
+      <div class="stat-foot"><span>aged 15+, <b>2025</b></span><span class="delta up">+1.6 pts since 1990</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">In farm work</div>
+      <div class="value">27.3<small>%</small></div>
+      <div class="stat-foot"><span>of employment, <b>2025</b></span><span class="delta down">47.7% in 1991</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">In services</div>
+      <div class="value">50.2<small>%</small></div>
+      <div class="stat-foot"><span>of employment, <b>2025</b></span><span class="delta up">38.0% in 1991</span></div>
+    </div>
+  </div>
+
+  <figure class="card mt16">
+    <h3>Three jobs in five are no longer on a farm</h3>
+    <figcaption class="sub">Share of total employment by sector. Agriculture lost 20.4 points in 34 years, services gained 12.2 and industry 8.1: the movement is one-way, and it has run faster since 2010 than before it.</figcaption>
+    <div class="chart-slot" id="chart-sectors"></div>
+    <div class="series-legend">
+      <span><i style="background:var(--rust)"></i>Agriculture</span>
+      <span><i style="background:#b8863b"></i>Industry</span>
+      <span><i style="background:var(--green)"></i>Services</span>
+    </div>
+    <p class="source-line"><b>Source:</b> World Bank WDI, SL.AGR.EMPL.ZS, SL.IND.EMPL.ZS, SL.SRV.EMPL.ZS · 1991–2025 · ILO modelled estimates</p>
+  </figure>
+
+  <div class="grid-2 mt16">
+    <figure class="card">
+      <h3>Unemployment has only once passed 8%</h3>
+      <figcaption class="sub">Share of the labour force without work, ILO modelled. The rise from 2.6% in 1991 to 8.1% in 2007 follows the crisis and the labour force growing faster than jobs; the fall since has been steady.</figcaption>
+      <div class="chart-slot" id="chart-unemp"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SL.UEM.TOTL.ZS · 1991–2025</p>
+    </figure>
+    <figure class="card">
+      <h3>Young workers carry the risk</h3>
+      <figcaption class="sub">Unemployment among 15 to 24 year-olds against the whole labour force. The youth rate was 3.2 times the overall rate at its peak in 2005 and is 4.1 times today: both fell, but the gap between them widened.</figcaption>
+      <div class="chart-slot" id="chart-youth"></div>
+      <div class="series-legend">
+        <span><i style="background:var(--rust)"></i>Aged 15–24</span>
+        <span><i style="background:var(--green)"></i>All ages</span>
+      </div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SL.UEM.1524.ZS and SL.UEM.TOTL.ZS · 1991–2025</p>
+    </figure>
+  </div>
+
+  <div class="grid-2 mt16">
+    <figure class="card">
+      <h3>Participation is flat, and rising</h3>
+      <figcaption class="sub">Share of people aged 15 and over who work or look for work. It fell to 64.2% in 2006, then climbed through the pandemic to 68.0% in 2025, second only to 68.2% in 2019.</figcaption>
+      <div class="chart-slot" id="chart-participation"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SL.TLF.CACT.ZS · 1990–2025</p>
+    </figure>
+    <figure class="card">
+      <h3>Women's unemployment</h3>
+      <figcaption class="sub">Female unemployment as a share of the female labour force. It reached 10.0% in 2005, fell to 3.0% by 2019 and has stayed near that level since, against 3.2% for the labour force as a whole.</figcaption>
+      <div class="chart-slot" id="chart-female"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SL.UEM.TOTL.FE.ZS · 1991–2025</p>
+    </figure>
+  </div>
+
+  <section class="section">
+    <h2>What the numbers show</h2>
+    <div class="reading">
+      <p>Employment in Indonesia has moved out of agriculture in almost every year since 1991, and services have taken most of it: 50.2% of workers now sell, transport, teach, cook, clean or file for a living, against 38.0% in 1991. Industry's share of jobs rose from 14.4% to 22.5%, less than industry's share of output, which is why productivity per worker in manufacturing matters for the next decade.</p>
+      <p>The unemployment series tells a narrower story. Measured unemployment was 2.6% in 1991, rose to 8.1% in 2007 as a million people a year entered the labour force, and has fallen to 3.2%. Youth unemployment follows the same shape at four times the level: 7.8% in 1991, 26.3% in 2005, 13.0% in 2025. The low headline rate also reflects who counts as employed: the bank's series includes unpaid family work and informal work, where underemployment rather than unemployment is the problem this site does not measure.</p>
+    </div>
+  </section>
+
+  <details class="mt16">
+    <summary>Every fifth year since 1991, in numbers</summary>
+    <div id="table-work"></div>
+    <p class="source-line"><b>Source:</b> World Bank WDI; unemployment and participation in per cent of the labour force or population, employment shares in per cent of total employment. Retrieved 28 Nov 2026.</p>
+  </details>
+
+  <nav class="pager">
+    <a href="economy.html"><span>Previous chapter</span>&larr; Economy</a>
+    <a class="next" href="society.html"><span>Next chapter</span>Society &rarr;</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><b>Bilangan</b> — an almanac of Indonesian statistics, built as static pages that open offline. Figures: World Bank World Development Indicators, retrieved 28 November 2026. Definitions for every series are on the sources page.</div>
+    <div><a href="sources.html">Definitions and sources</a> · <a href="explorer.html">Explore the series</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare — Bilangan</title>
+<meta name="description" content="Indonesia against Malaysia, Thailand, Viet Nam, the Philippines and Singapore: income, life expectancy, urbanisation and internet use, 1980 to 2025.">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/nav.js"></script>
+<script type="module" src="js/page-compare.js"></script>
+</head>
+<body data-page="compare">
+<div class="top-rule"></div>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Bilangan</span>
+      <span class="brand-sub">Indonesia in numbers · 2025 edition</span>
+    </a>
+    <div class="masthead-meta">
+      <b>43 series</b> · 8 chapters<br>
+      World Bank WDI, retrieved 28 Nov 2026
+    </div>
+  </div>
+  <div class="nav-strip">
+    <div class="wrap">
+      <ul class="nav-list">
+        <li><a href="index.html" data-nav="overview">Overview</a></li>
+        <li><a href="population.html" data-nav="population">Population</a></li>
+        <li><a href="economy.html" data-nav="economy">Economy</a></li>
+        <li><a href="work.html" data-nav="work">Work</a></li>
+        <li><a href="society.html" data-nav="society">Society</a></li>
+        <li><a href="compare.html" data-nav="compare">Compare</a></li>
+        <li><a href="explorer.html" data-nav="explorer">Explore</a></li>
+        <li><a href="sources.html" data-nav="sources">Sources</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chapter">
+    <p class="kicker">Chapter 06 of 08 · Compare</p>
+    <h1>Indonesia beside its neighbours</h1>
+    <p class="standfirst">Six ASEAN members, four measures, forty-five years. Indonesia's income per person is the second lowest of the six and almost level with Viet Nam's; its people live longer than only the Philippines'; and it is fourth of six in urbanisation and fifth in internet use. The gap to Malaysia has widened since 1990, not closed.</p>
+    <p class="byline"><span>6 countries</span><span>4 measures</span><span>World Bank WDI</span><span>1980–2025</span></p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="label">Income per person</div>
+      <div class="value">$5,060</div>
+      <div class="stat-foot"><span><b>2025</b>, 5th of six</span><span class="delta down">Malaysia 2.6&times; higher</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Life expectancy</div>
+      <div class="value">71.3<small> years</small></div>
+      <div class="stat-foot"><span><b>2024</b>, 5th of six</span><span class="delta flat">12.0 below Singapore</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Urban population</div>
+      <div class="value">59.4<small>%</small></div>
+      <div class="stat-foot"><span><b>2025</b>, 4th of six</span><span class="delta flat">18.0 below Malaysia</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Internet users</div>
+      <div class="value">72.8<small>%</small></div>
+      <div class="stat-foot"><span><b>2024</b>, 5th of six</span><span class="delta down">25.2 below Malaysia</span></div>
+    </div>
+  </div>
+
+  <figure class="card mt16">
+    <h3>Income per person, six lines, log scale</h3>
+    <figcaption class="sub">GDP per person in current US dollars on a log scale, so a doubling is the same distance for Viet Nam and for Singapore. In 1990 Indonesia's $578 was 23% of Malaysia's $2,469; in 2025 its $5,060 is 39%, but the absolute gap grew from $1,891 to $8,065.</figcaption>
+    <div class="chart-slot" id="chart-gdppc"></div>
+    <div class="series-legend" id="legend-gdppc"></div>
+    <p class="source-line"><b>Source:</b> World Bank WDI, NY.GDP.PCAP.CD · six countries · 1990–2025 · retrieved 28 Nov 2026</p>
+  </figure>
+
+  <div class="grid-2 mt16">
+    <figure class="card">
+      <h3>Life expectancy since 1980</h3>
+      <figcaption class="sub">Years at birth. Singapore leads by a distance; Indonesia's gains since 1980 (+12.6 years) are larger than Malaysia's (+8.7), because it started lower. The pandemic cost every country in the group between half a year and three years between 2019 and 2021, Indonesia 2.8 of them.</figcaption>
+      <div class="chart-slot" id="chart-life"></div>
+      <div class="series-legend" id="legend-life"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, SP.DYN.LE00.IN · 1980–2024</p>
+    </figure>
+    <figure class="card">
+      <h3>The internet, adopted in a decade</h3>
+      <figcaption class="sub">Share of the population using the internet. Malaysia and Singapore were above 90% by 2024; Indonesia reached 72.8%, ahead of the Philippines at 67.3%. In 2010 Indonesia was at 10.9%, the lowest of the six.</figcaption>
+      <div class="chart-slot" id="chart-internet"></div>
+      <div class="series-legend" id="legend-internet"></div>
+      <p class="source-line"><b>Source:</b> World Bank WDI, IT.NET.USER.ZS · 1995–2024</p>
+    </figure>
+  </div>
+
+  <section class="section">
+    <h2>The four measures, six countries</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Latest figures</h3>
+        <div id="table-latest"></div>
+        <p class="source-line">Income and urban share for 2025; life expectancy and internet use for 2024, the latest year each country reports. Retrieved 28 Nov 2026.</p>
+      </div>
+      <div class="card">
+        <h3>Urbanisation since 1980</h3>
+        <div class="chart-slot" id="chart-urban"></div>
+        <div class="series-legend" id="legend-urban"></div>
+        <p class="source-line"><b>Source:</b> World Bank WDI, SP.URB.TOTL.IN.ZS · 1980–2025</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What the comparison shows</h2>
+    <div class="reading">
+      <p>Indonesia is the largest economy in the group and the fifth richest per person. That combination is the arithmetic of 285.7 million people: $1.45 trillion of output, divided by three times Viet Nam's population. Viet Nam's income per person ($5,066) is now within $6 of Indonesia's, having been a sixth of it in 1990, which is the sharpest change in the group.</p>
+      <p>On the social measures the ranking is similar but the trend differs. Life expectancy rose 12.6 years since 1980 and is 3.4 years behind Viet Nam and 5.5 behind Malaysia; internet use caught up from nothing in 1995 to 72.8%, ahead of the Philippines and behind the other four. Urbanisation is the measure where Indonesia sits closest to the middle: 59.4%, between Thailand's 62.8% and the Philippines' 55.8%, with Viet Nam the least urban at 38.8%.</p>
+    </div>
+  </section>
+
+  <details class="mt16">
+    <summary>All four measures, every five years</summary>
+    <div id="table-peers"></div>
+    <p class="source-line"><b>Source:</b> World Bank WDI; income per person in current US dollars, life expectancy in years, urban and internet shares in per cent. Retrieved 28 Nov 2026.</p>
+  </details>
+
+  <nav class="pager">
+    <a href="society.html"><span>Previous chapter</span>&larr; Society</a>
+    <a class="next" href="explorer.html"><span>Next chapter</span>Explore &rarr;</a>
+  </details>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><b>Bilangan</b> — an almanac of Indonesian statistics, built as static pages that open offline. Figures: World Bank World Development Indicators, retrieved 28 November 2026. Definitions for every series are on the sources page.</div>
+    <div><a href="sources.html">Definitions and sources</a> · <a href="explorer.html">Explore the series</a></div>
+  </div>
+</footer>
+</body>
+</html>

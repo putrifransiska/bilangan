@@ -105,6 +105,31 @@ a:hover { color: var(--rust); }
 main { display: block; padding-bottom: 8px; }
 
 .chapter { padding: 30px 0 6px; }
+.chapter-row { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 34px; align-items: start; margin-bottom: 20px; }
+.chapter-row .chapter { padding: 30px 0 6px; }
+
+/* The finder sits beside the standfirst on a desktop, so a reader who knows what they want does not
+   have to read the page to reach it; on a phone it drops under the heading. */
+.find { margin: 32px 0 0; padding: 14px 16px 12px; border: 1px solid var(--rule); background: var(--card); }
+.find label { display: block; font: 600 11px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.find-row { display: flex; gap: 8px; margin-top: 8px; }
+.find input {
+  flex: 1 1 auto; min-width: 0; padding: 8px 10px; border: 1px solid var(--rule-bright, var(--rule));
+  background: var(--bg); color: var(--ink); font: 400 13px/1.2 var(--sans); border-radius: 2px;
+}
+.find input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.find-go {
+  flex: none; padding: 8px 14px; border: 1px solid var(--green); border-radius: 2px; cursor: pointer;
+  background: transparent; color: var(--green); font: 600 12px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.find-go:hover { background: var(--green); color: var(--on-green); }
+.find-out:empty { display: none; }
+.find-hit { display: block; padding: 7px 2px; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: 13px; }
+.find-hit small { display: block; margin-top: 2px; font: 400 10.5px/1.3 var(--sans); color: var(--muted); }
+.find-hit:hover { color: var(--green); }
+.find-all { display: inline-block; margin-top: 8px; font: 600 11.5px/1.3 var(--sans); color: var(--green); text-decoration: none; }
+.find-all:hover { text-decoration: underline; }
+.find-empty, .find-hint { margin: 8px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
 .kicker { font: 600 11px/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--rust); }
 h1 { margin: 8px 0 10px; font: 400 clamp(30px, 4.6vw, 46px)/1.04 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
 .standfirst { max-width: 78ch; margin: 0 0 2px; font-size: 17px; line-height: 1.48; color: var(--body); }
@@ -270,6 +295,8 @@ input[type="checkbox"] { accent-color: var(--green); width: 15px; height: 15px; 
   .wrap { padding: 0 16px; }
   .standfirst { font-size: 16px; }
   .chapter { padding-top: 22px; }
+  .chapter-row { grid-template-columns: 1fr; gap: 0; }
+  .find { margin: 16px 0 20px; }
 }
 
 @media (max-width: 520px) {

@@ -40,11 +40,25 @@
 </header>
 
 <main class="wrap">
+  <div class="chapter-row">
   <div class="chapter">
     <p class="kicker">Chapter 01 of 09 · The almanac</p>
     <h1>Indonesia in numbers</h1>
     <p class="standfirst">285.7 million people, a $1.45 trillion economy, 71 years of life expectancy: the country's population, output, work and living standards in 43 series from 1960 to 2025, each figure with its year and its source.</p>
     <p class="byline"><span>43 series</span><span>9 chapters</span><span>World Bank World Development Indicators</span><span>retrieved 29 November 2026</span></p>
+  </div>
+
+  <section class="find" aria-labelledby="find-label">
+    <form id="find-form" action="explorer.html" role="search">
+      <label id="find-label" for="find-q">Find a series</label>
+      <div class="find-row">
+        <input id="find-q" type="search" name="q" placeholder="inflation, poverty, forest" autocomplete="off">
+        <button type="submit" class="find-go">Find</button>
+      </div>
+    </form>
+    <div class="find-out" id="find-out" aria-live="polite"></div>
+    <p class="find-hint">Searches the name, the World Bank code and what the series measures, across all 43.</p>
+  </section>
   </div>
 
   <div class="stat-grid">

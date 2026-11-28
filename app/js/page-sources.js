@@ -2,6 +2,7 @@
 // series' real coverage read from the data module itself.
 
 import { indicators, groupTitles } from './topics.js';
+import { downloadCsv } from './table.js';
 
 const files = [...new Set(indicators.map((d) => d.file))];
 const modules = Object.fromEntries(
@@ -18,6 +19,7 @@ const rows = indicators.map((meta) => {
     label: meta.label,
     code: meta.code,
     unit: meta.unit,
+    def: meta.def,
     span: `${s.from}–${last}`,
     held: missing === 0 ? `${held}` : `${held} of ${s.v.length}`,
   };
@@ -33,9 +35,23 @@ host.innerHTML = `
     </tr></thead>
     <tbody>${rows
       .map(
-        (r) => `<tr><td class="y">${r.group}</td><td>${r.label}</td><td class="y">${r.code}</td><td class="y">${r.unit}</td><td>${r.span}</td><td>${r.held}</td></tr>`,
+        (r) => `<tr><td class="y">${r.group}</td><td>${r.label}<em class="reg-def">${r.def}</em></td><td class="y">${r.code}</td><td class="y">${r.unit}</td><td>${r.span}</td><td>${r.held}</td></tr>`,
       )
       .join('')}</tbody>
   </table></div>`;
+
+// One CSV of everything: a long table, one row per series per year, so the whole almanac can be
+// opened in a spreadsheet or joined to other data without scraping the pages.
+document.getElementById('dl-all').addEventListener('click', () => {
+  const rows = [['Chapter', 'Indicator', 'WDI code', 'Unit', 'Year', 'Value']];
+  for (const meta of indicators) {
+    const s = modules[meta.file][meta.key];
+    s.v.forEach((value, i) => {
+      if (value === null || value === undefined) return;
+      rows.push([groupTitles[meta.group] ?? meta.group, meta.label, meta.code, meta.unit, s.from + i, value]);
+    });
+  }
+  downloadCsv('bilangan-all-series.csv', rows);
+});
 
 window.__shotReady = true;

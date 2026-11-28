@@ -22,10 +22,9 @@
     "path": "explorer.html#i=economy.inflation&from=1990&chart=line&q=rate",
     "viewport": {
       "width": 1280,
-      "height": 900
+      "height": 1240
     },
-    "colorScheme": "dark",
-    "scroll": "#register"
+    "colorScheme": "dark"
   },
   {
     "file": "4-phone.jpg",

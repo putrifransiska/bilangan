@@ -351,6 +351,7 @@ select { width: 100%; max-width: 100%; }
 .reg-row.is-active .reg-name { color: var(--green); }
 .reg-name { font-size: 13.5px; line-height: 1.25; }
 .reg-name small { display: block; font: 400 10.5px/1.4 var(--sans); letter-spacing: 0.04em; color: var(--muted); }
+.reg-def { display: block; margin-top: 2px; font: 400 11px/1.35 var(--sans); font-style: normal; color: var(--body); opacity: 0.78; max-width: 44ch; }
 .reg-figure { font: 400 17px/1 var(--serif); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .reg-figure small { font-size: 11px; color: var(--body); }
 .reg-year { display: block; margin-top: 3px; font: 400 10.5px/1.3 var(--sans); color: var(--muted); }

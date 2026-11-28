@@ -79,6 +79,7 @@ function paint(meta, series, startYear, chartType) {
 
   document.getElementById('series-title').textContent = meta.label;
   document.getElementById('series-note').textContent = meta.unit;
+  document.getElementById('series-def').textContent = meta.def;
   document.getElementById('out-latest').innerHTML = figure(end.value, meta);
   document.getElementById('out-latest-year').innerHTML = `<b>${end.year}</b>`;
   document.getElementById('out-latest-note').textContent = meta.code;
@@ -93,7 +94,7 @@ function paint(meta, series, startYear, chartType) {
   document.getElementById('out-low').innerHTML = figure(low.value, meta);
   document.getElementById('out-low-year').innerHTML = `<b>${low.year}</b>`;
   document.getElementById('series-source').innerHTML =
-    `<b>Source:</b> World Bank WDI, ${meta.code} · ${windowed.from}–${windowed.from + windowed.v.length - 1} · retrieved 28 Nov 2026`;
+    `<b>Source:</b> World Bank WDI, ${meta.code} · ${windowed.from}–${windowed.from + windowed.v.length - 1} · released yearly, retrieved 29 Nov 2026`;
 
   const column = `${meta.label}${meta.suffix ? ` (${meta.suffix.trim()})` : ''}`;
   seriesTable(document.getElementById('table-explorer'), {
@@ -142,7 +143,7 @@ async function paintRegister() {
       row.href = `#i=${meta.file}.${meta.key}&from=0&chart=line`;
       row.dataset.id = `${meta.file}.${meta.key}`;
       row.dataset.group = meta.group;
-      row.innerHTML = `<span class="reg-name">${meta.label}<small>${meta.code}</small></span>
+      row.innerHTML = `<span class="reg-name">${meta.label}<small>${meta.code}</small><em class="reg-def">${meta.def}</em></span>
         <span class="reg-figure">${figure(end.value, meta)}<span class="reg-year">${end.year}</span></span>
         <span class="reg-spark"></span>`;
       sparkline(row.querySelector('.reg-spark'), { s: series, width: 96, height: 22 });

@@ -2,7 +2,7 @@
 // The choice lives in the address bar (#i=population.total&from=1990&chart=bar) so a view can be
 // linked, and so the screenshot tool can photograph a chosen state.
 
-import { lineChart, barChart } from './chart.js';
+import { lineChart, barChart, sparkline } from './chart.js';
 import { seriesTable } from './table.js';
 import { num, signed, since, latest } from './format.js';
 import { indicators, groupTitles } from './topics.js';
@@ -105,7 +105,43 @@ async function render(id, startYear, chartType) {
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.chart === chartType));
   const module = await load(meta.file);
   paint(meta, module[meta.key], startYear, chartType);
+  for (const row of document.querySelectorAll('.reg-row')) row.classList.toggle('is-active', row.dataset.id === current.id);
   writeHash(current.id, startYear, chartType);
+}
+
+// The register: all 43 series at once, each row carrying its newest figure, its year and its shape,
+// and each row redrawing the chart above it instead of leading away from the page.
+async function paintRegister() {
+  const host = document.getElementById('series-register');
+  if (!host) return;
+  const files = ['population', 'economy', 'work', 'society'];
+  const modules = Object.fromEntries(await Promise.all(files.map(async (file) => [file, await load(file)])));
+  for (const group of Object.keys(groupTitles)) {
+    const block = document.createElement('div');
+    block.className = 'reg-block';
+    const head = document.createElement('h3');
+    head.textContent = groupTitles[group];
+    block.append(head);
+    for (const meta of indicators.filter((d) => d.group === group)) {
+      const series = modules[meta.file][meta.key];
+      const end = latest(series);
+      const row = document.createElement('a');
+      row.className = 'reg-row';
+      row.href = `#i=${meta.file}.${meta.key}&from=0&chart=line`;
+      row.dataset.id = `${meta.file}.${meta.key}`;
+      row.innerHTML = `<span class="reg-name">${meta.label}<small>${meta.code}</small></span>
+        <span class="reg-figure">${figure(end.value, meta)}<span class="reg-year">${end.year}</span></span>
+        <span class="reg-spark"></span>`;
+      sparkline(row.querySelector('.reg-spark'), { s: series, width: 96, height: 22 });
+      row.addEventListener('click', (event) => {
+        event.preventDefault();
+        render(row.dataset.id, Number(fromSelect.value), current.chart);
+        document.getElementById('chart').scrollIntoView({ block: 'center' });
+      });
+      block.append(row);
+    }
+    host.append(block);
+  }
 }
 
 pick.addEventListener('change', () => render(pick.value, Number(fromSelect.value), current.chart));
@@ -114,5 +150,6 @@ for (const button of buttons) button.addEventListener('click', () => render(curr
 
 const initial = readHash();
 await render(initial.id ?? 'economy.gdppc', Number(initial.from ?? 0), initial.chart === 'bar' ? 'bar' : 'line');
+await paintRegister();
 
 window.__shotReady = true;

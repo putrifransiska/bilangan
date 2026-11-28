@@ -1,4 +1,4 @@
-// What the site holds, in one place: the eight chapters and the series each one carries.
+// What the site holds, in one place: the nine chapters and the series each one carries.
 // The explorer builds its picker from this list, and the sources page points back to it,
 // so a new series is added once and shows up everywhere it belongs.
 
@@ -8,6 +8,7 @@ export const chapters = [
   { key: 'economy', page: 'economy.html', title: 'Economy', blurb: 'Output, prices, the three sectors, trade, investment and poverty.' },
   { key: 'work', page: 'work.html', title: 'Work', blurb: 'Participation, unemployment and where the jobs are.' },
   { key: 'society', page: 'society.html', title: 'Society', blurb: 'Health, schooling, connectivity, energy and the environment.' },
+  { key: 'provinces', page: 'provinces.html', title: 'Provinces', blurb: 'The 38 provinces: people, product, development and poverty, ranked and compared.' },
   { key: 'compare', page: 'compare.html', title: 'Compare', blurb: 'Indonesia against five ASEAN neighbours, 1980 to 2025.' },
   { key: 'explorer', page: 'explorer.html', title: 'Explore', blurb: 'Pick any series, a period and a chart, and read the numbers.' },
   { key: 'sources', page: 'sources.html', title: 'Sources', blurb: 'Definitions, coverage, rounding and the terms the data come under.' },

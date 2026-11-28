@@ -18,8 +18,8 @@
       <span class="brand-sub">Indonesia in numbers · 2025 edition</span>
     </a>
     <div class="masthead-meta">
-      <b>43 series</b> · 8 chapters<br>
-      World Bank WDI, retrieved 28 Nov 2026
+      <b>43 series · 38 provinces</b> · 9 chapters<br>
+      World Bank WDI and BPS, retrieved 29 Nov 2026
     </div>
   </div>
   <div class="nav-strip">
@@ -30,6 +30,7 @@
         <li><a href="economy.html" data-nav="economy">Economy</a></li>
         <li><a href="work.html" data-nav="work">Work</a></li>
         <li><a href="society.html" data-nav="society">Society</a></li>
+        <li><a href="provinces.html" data-nav="provinces">Provinces</a></li>
         <li><a href="compare.html" data-nav="compare">Compare</a></li>
         <li><a href="explorer.html" data-nav="explorer">Explore</a></li>
         <li><a href="sources.html" data-nav="sources">Sources</a></li>
@@ -40,10 +41,10 @@
 
 <main class="wrap">
   <div class="chapter">
-    <p class="kicker">Chapter 08 of 08 · Sources</p>
+    <p class="kicker">Chapter 09 of 09 · Sources</p>
     <h1>Where every figure comes from</h1>
-    <p class="standfirst">One source, named on every chart: the World Bank's World Development Indicators, read on 28 November 2026. The table below gives each indicator's bank code, its unit and the years this site has values for, so any figure can be checked at the bank's own site.</p>
-    <p class="byline"><span>43 indicators</span><span>World Bank WDI API</span><span>retrieved 28 November 2026</span></p>
+    <p class="standfirst">One source for the national series, named on every chart: the World Bank's World Development Indicators, read on 29 November 2026. The provincial figures in chapter 06 are BPS's, through four list articles on Wikipedia, and are set out separately below. The table below gives each indicator's bank code, its unit and the years this site has values for, so any figure can be checked at the bank's own site.</p>
+    <p class="byline"><span>43 national indicators</span><span>38 provinces</span><span>World Bank WDI, BPS</span><span>retrieved 29 November 2026</span></p>
   </div>
 
   <section class="section">
@@ -62,24 +63,43 @@
   </section>
 
   <section class="section">
+    <h2>The provincial figures <span class="h2-note">chapter 06, one table of provenance</span></h2>
+    <div class="tablewrap"><table>
+      <caption>What each column of the Provinces chapter measures, whose figure it is, and which year.</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Source</th><th scope="col">Year</th><th scope="col">Unit</th><th scope="col">Provinces covered</th></tr></thead>
+      <tbody>
+        <tr><td>Population, density, land area</td><td>BPS, via Wikipedia's "Provinces of Indonesia"</td><td>mid 2025</td><td>thousand people; per km²; km²</td><td>38</td></tr>
+        <tr><td>GRDP per person</td><td>BPS, via Wikipedia's "List of Indonesian provinces by GDP per capita"</td><td>2025</td><td>thousand rupiah, current prices</td><td>38</td></tr>
+        <tr><td>Human Development Index</td><td>BPS, via Wikipedia's "List of Indonesian provinces by Human Development Index"</td><td>2026</td><td>index 0–1</td><td>38</td></tr>
+        <tr><td>Life expectancy, mean years of schooling, spending per person</td><td>the same BPS HDI release</td><td>2026</td><td>years; years; thousand rupiah</td><td>38</td></tr>
+        <tr><td>Poverty at $2.15 a day, Gini</td><td>World Bank, via Wikipedia's "List of Indonesian provinces by poverty rate"</td><td>2022</td><td>% of people; index 0–1</td><td>35 of 38 (North and East Kalimantan share one published figure; the four provinces created in 2022 have none)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="reading">
+      <p>The four articles are read under the Creative Commons Attribution-ShareAlike licence (CC BY-SA); the figures are BPS's and the World Bank's, reproduced unmodified, and each page names them. Nothing on the site is copied from the articles' prose: the tables were parsed once, in a script kept outside the published site, and written to <code>app/data/provinces.js</code> as one line per province. The national totals on the chapter are recomputed from those 38 lines rather than taken from any table.</p>
+      <p>Two of the figures need the caveat printed on the chapter: GRDP per person is nominal rupiah, so it cannot be read as welfare or compared with the dollar series in the Economy chapter, and the $2.15 line is the international line, which puts three provinces at 0.0% while the national poverty line BPS publishes would put them far higher. The site prints the line it holds, and says which line it is.</p>
+    </div>
+  </section>
+
+  <section class="section">
     <h2>Terms of use and attribution</h2>
     <div class="reading">
-      <p>The figures are the World Bank's, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0); this site reproduces them unmodified apart from rounding, names the source on every chart and page, and claims no ownership of them. The charts, the prose, the page layout and the JavaScript that builds them are this site's own work.</p>
-      <p>Retrieved through the public API at <code>api.worldbank.org/v2/country/IDN/indicator/&lt;code&gt;</code> on 28 November 2026. Six neighbours are read the same way for the compare page: Malaysia, Thailand, Viet Nam, the Philippines and Singapore, each on the same four indicators.</p>
+      <p>The national figures are the World Bank's, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0); the provincial figures are BPS's, read through Wikipedia list articles under CC BY-SA. This site reproduces both unmodified apart from rounding, names the source on every chart and page, and claims no ownership of either. The charts, the prose, the page layout and the JavaScript that builds them are this site's own work.</p>
+      <p>Retrieved through the public API at <code>api.worldbank.org/v2/country/IDN/indicator/&lt;code&gt;</code> on 29 November 2026. Six neighbours are read the same way for the compare page: Malaysia, Thailand, Viet Nam, the Philippines and Singapore, each on the same four indicators.</p>
     </div>
   </section>
 
   <section class="section">
     <h2>What this site does not measure</h2>
     <div class="note">
-      <b>The gaps are part of the picture.</b> There is no inequality measure (Gini), no informality rate, no underemployment, no provincial or island-level breakdown, no household consumption, no rupiah price series, no real wage and no human development index here. The bank publishes several of them; this snapshot has 43 series and stops at the national annual level. Two figures carry a caveat on their own pages: forest cover rises between 2000 and 2010 because the FAO source was revised, not because forest returned, and maternal mortality in 2021 (226 deaths per 100,000 births) is a modelled pandemic-year estimate that later revisions may change.
+      <b>The gaps are part of the picture.</b> There is no informality rate, no underemployment, no household consumption, no real wage and no rupiah price series on the national pages: those 43 series stop at the national annual level. The one place the site leaves that level is the Provinces chapter, and even there the coverage is partial: poverty and Gini come from the World Bank for 2022 and miss the four Papua provinces created that year, GRDP per person is nominal rupiah rather than dollars, and the provincial HDI is the BPS method, not the UN's. Two figures carry a caveat on their own pages: forest cover rises between 2000 and 2010 because the FAO source was revised, not because forest returned, and maternal mortality in 2021 (226 deaths per 100,000 births) is a modelled pandemic-year estimate that later revisions may change.
     </div>
   </section>
 
   <section class="section">
     <h2>How the site is built</h2>
     <div class="reading">
-      <p>Static files only: eight HTML pages, one stylesheet, and small ES modules. Each chapter imports just the data module it needs, so the front page loads eight series rather than forty-three, and the explorer pulls the rest only when a reader asks for them. There is no build step, no framework, no webfont and no network request at run time: open <code>index.html</code> from disk and every chart draws.</p>
+      <p>Static files only: nine HTML pages, one stylesheet, and small ES modules. Each chapter imports just the data module it needs, so the front page loads eight series rather than forty-three, and the explorer pulls the rest only when a reader asks for them. There is no build step, no framework, no webfont and no network request at run time: open <code>index.html</code> from disk and every chart draws.</p>
       <p>Series live in <code>app/data/</code> as one line per indicator — <code>{ from, v: [...] }</code> — which is the smallest shape that keeps years unambiguous: year = <code>from</code> + index. The chart, table and number code is shared from <code>app/js/</code>; the prose and the layout are in the HTML and CSS.</p>
     </div>
   </section>
@@ -92,7 +112,7 @@
 
 <footer class="foot">
   <div class="wrap foot-row">
-    <div><b>Bilangan</b> — an almanac of Indonesian statistics, built as static pages that open offline. Figures: World Bank World Development Indicators, retrieved 28 November 2026, used under CC BY 4.0.</div>
+    <div><b>Bilangan</b> — an almanac of Indonesian statistics, built as static pages that open offline. Figures: World Bank World Development Indicators, retrieved 29 November 2026, used under CC BY 4.0.</div>
     <div><a href="explorer.html">Explore the series</a> · <a href="index.html">Overview</a></div>
   </div>
 </footer>

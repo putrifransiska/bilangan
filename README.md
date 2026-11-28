@@ -5,7 +5,8 @@
 [![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/putrifransiska/bilangan/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
 
 An almanac of Indonesian statistics, built as a static site that opens from disk with no network
-request: eight chapters, 43 World Bank indicators, every figure with its year and its source.
+request: nine chapters, 43 World Bank national indicators and 38 provinces, every figure with its
+year and its source.
 
 Open `app/index.html` in a browser, or serve the folder:
 
@@ -22,13 +23,16 @@ node serve.ts          # http://localhost:8080 serves app/
 | 03 | `app/economy.html` | Output, prices, the three sectors, trade, investment, poverty |
 | 04 | `app/work.html` | Participation, unemployment by age and sex, employment by sector |
 | 05 | `app/society.html` | Health, schooling, connectivity, energy, carbon, forest |
-| 06 | `app/compare.html` | Indonesia beside five ASEAN neighbours, four measures |
-| 07 | `app/explorer.html` | Any of the 43 series, a period and a chart, with the figures under it |
-| 08 | `app/sources.html` | Every indicator's bank code, unit, coverage, and what the site omits |
+| 06 | `app/provinces.html` | All 38 provinces: population, density, GRDP per person, HDI, poverty, any two compared |
+| 07 | `app/compare.html` | Indonesia beside five ASEAN neighbours, four measures |
+| 08 | `app/explorer.html` | Any of the 43 series, a period and a chart, with the figures under it |
+| 09 | `app/sources.html` | Every indicator's bank code, unit, coverage, and what the site omits |
 
-The figures are the World Bank's World Development Indicators, read from the public API on
-28 November 2026 and reproduced under CC BY 4.0, rounded for display. The design, the prose, the
-charts and the code are this repository's own.
+The national figures are the World Bank's World Development Indicators, read from the public API on
+29 November 2026 and reproduced under CC BY 4.0, rounded for display. The provincial figures in
+chapter 06 are Statistics Indonesia's (BPS), read through four Wikipedia list articles under
+CC BY-SA: population and density mid 2025, GRDP per person 2025, HDI 2026, poverty and Gini 2022. The
+design, the prose, the charts and the code are this repository's own.
 
 ## How it is built
 
@@ -39,7 +43,7 @@ main.ts                      hands app/ and screenshots/ to /output with dossier
 serve.ts                     a five-line static server for local reading
 vendor/makefun-frontend.ts   the kit's dossier library, unchanged
 app/
-  index.html … sources.html  eight pages, one chapter each
+  index.html … sources.html  nine pages, one chapter each
   css/site.css               the almanac's look: paper, one green, one rust, serif figures
   js/chart.js                SVG line, bar, share and spark charts, drawn by hand
   js/table.js                the data table under every chart
@@ -47,6 +51,7 @@ app/
   js/topics.js               the chapter and indicator register (43 entries)
   js/page-*.js               one module per page: the charts that page needs
   data/*.js                  the series, one line per indicator: { from, v: [...] }
+  data/provinces.js          the 38 provinces, one line each, built from four BPS list tables
 screenshots/                 four renders of the site, the cover first
 ```
 
